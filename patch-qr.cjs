@@ -620,3 +620,24 @@ console.log("bufet v HTML:", /Kofola|pricelist|id="bufet"/.test(s), "| IBAN:", a
   const a2 = t.indexOf("<h4>2. formace</h4>", t.indexOf('id="tym-4fh"')), b2 = t.indexOf("<h4>3. formace</h4>", a2);
   console.log("FH 2. formace má Komerse:", t.indexOf("KOMERS", a2) < b2, "| 3. formace má Outratu:", t.indexOf("OUTRATA", b2) > b2);
 }
+
+// Arnošt 30. 11.: čísla dresů (tabulka „Hokej čísla“) – kulatý štítek s číslem u fotky
+{
+  const NUM = { "8ab": { kocourek: 8, korel: 12, kucera: 17, lazarak: 6, vesely: 7, weinzettl: 23, bartosova: 21, cervinka: 18, hilbert: 20, joska: 22, mrva: 16, rezka: 11, smolik: 1 },
+    "4fh": { korecky: 4, prochazka: 16, outrata: 13, smerdova: 15, vales: 17, komers: 14, novak: 20, nimrichtr: 7, herink: 8, cichovsky: 23, janovsky: 11, borovec: 22, muller: 6, svatos: 19, komersova: 18, vozenilek: 3 } };
+  const key = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/\(.*?\)/g, "").trim();
+  let t = fs.readFileSync("index.html", "utf8"), n = 0;
+  for (const team of ["8ab", "4fh"]) {
+    const a = t.indexOf('id="tym-' + team + '"'), b = t.indexOf("</article>", a);
+    let part = t.slice(a, b);
+    part = part.replace(/<div class="rp" style="([^"]*)">(<span class="ph[^"]*"[^>]*>[^<]*<\/span>)(?:<b class="jn">\d+<\/b>)?<span class="tagname">([^<]*)<\/span>/g, (m, st, ph, name) => {
+      const k = key(name), num = NUM[team][k];
+      if (num == null) return '<div class="rp" style="' + st + '">' + ph + '<span class="tagname">' + name + "</span>";
+      n++; return '<div class="rp" style="' + st + '">' + ph + '<b class="jn">' + num + '</b><span class="tagname">' + name + "</span>";
+    });
+    t = t.slice(0, a) + part + t.slice(b);
+  }
+  if (!t.includes('id="jn-css"')) t = t.replace("</head>", '<style id="jn-css">.rp{position:absolute}.rp .jn{position:absolute;top:-4px;left:calc(50% + clamp(14px,2.6vw,24px));min-width:30px;height:30px;padding:0 6px;border-radius:15px;display:grid;place-items:center;background:#10113b;color:#fff;font:400 1.2rem/1 "Bebas Neue",Impact,sans-serif;letter-spacing:.02em;box-shadow:0 0 0 2px #fff,0 3px 8px rgba(0,0,0,.35);z-index:2}.team-a .rp .jn{background:#ff1f2d}@media(max-width:760px){.rp .jn{min-width:24px;height:24px;font-size:1rem;border-radius:12px}}</style>\n</head>');
+  fs.writeFileSync("index.html", t);
+  console.log("čísla dresů u hráčů:", n);
+}
