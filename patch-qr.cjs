@@ -606,3 +606,17 @@ console.log("bufet v HTML:", /Kofola|pricelist|id="bufet"/.test(s), "| IBAN:", a
   fs.writeFileSync("index.html", t);
   console.log("upoutávka hlasování:", t.includes('class="vote-teaser'), "| FAQ:", t.includes("Hlasuje se o nejlepšího hráče?"), "| věta o vyhlášení pryč:", !t.includes("Vítěze vyhlásíme"));
 }
+
+// Arnošt 29. 11. 23:55: 4. FH – prohodit Komerse a Outratu mezi 2. a 3. formací
+{
+  let t = fs.readFileSync("index.html", "utf8");
+  const O = '<span class="ph" style="background-position:0% 75%"></span><span class="tagname">OUTRATA</span>';
+  const K = '<span class="ph" style="background-position:20% 50%"></span><span class="tagname">KOMERS</span>';
+  const a = t.indexOf("<h4>2. formace</h4>", t.indexOf('id="tym-4fh"')), b = t.indexOf("<h4>3. formace</h4>", a);
+  if (a > 0 && b > 0 && t.indexOf(O, a) > a && t.indexOf(O, a) < b && t.indexOf(K, b) > b) {
+    t = t.replace(O, "@@O@@").replace(K, O).replace("@@O@@", K);
+  }
+  fs.writeFileSync("index.html", t);
+  const a2 = t.indexOf("<h4>2. formace</h4>", t.indexOf('id="tym-4fh"')), b2 = t.indexOf("<h4>3. formace</h4>", a2);
+  console.log("FH 2. formace má Komerse:", t.indexOf("KOMERS", a2) < b2, "| 3. formace má Outratu:", t.indexOf("OUTRATA", b2) > b2);
+}
