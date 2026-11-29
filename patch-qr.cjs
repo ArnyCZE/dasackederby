@@ -641,3 +641,17 @@ console.log("bufet v HTML:", /Kofola|pricelist|id="bufet"/.test(s), "| IBAN:", a
   fs.writeFileSync("index.html", t);
   console.log("čísla dresů u hráčů:", n);
 }
+
+// Arnošt 30. 11.: odhalit tajné hráče – Mgr. David Bogdanovič (8. AB, č. 15), Mgr. Daniel Žák (4. FH, č. 10)
+{
+  let t = fs.readFileSync("index.html", "utf8");
+  const Q = '<span class="ph q">?</span><span class="tagname">???</span>';
+  const who = { "8ab": ['<span class="ph uc" style="background-position:0% 0%"></span><b class="jn">15</b><span class="tagname">BOGDANOVIČ</span>'], "4fh": ['<span class="ph uc" style="background-position:100% 0%"></span><b class="jn">10</b><span class="tagname">ŽÁK</span>'] };
+  for (const team of ["8ab", "4fh"]) {
+    const a = t.indexOf('id="tym-' + team + '"'), b = t.indexOf("</article>", a), i = t.indexOf(Q, a);
+    if (i > a && i < b) t = t.slice(0, i) + who[team][0] + t.slice(i + Q.length);
+  }
+  if (!t.includes('id="uc-css"')) t = t.replace("</head>", '<style id="uc-css">.rp .ph.uc{background:url(ucitele.jpg?v=1) no-repeat!important;background-size:200% 100%!important}</style>\n</head>');
+  fs.writeFileSync("index.html", t);
+  console.log("učitelé odhaleni:", t.includes("BOGDANOVIČ"), t.includes(">ŽÁK<"), "| zbylé ???:", (t.match(/tagname">\?\?\?/g) || []).length);
+}
