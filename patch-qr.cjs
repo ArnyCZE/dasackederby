@@ -576,3 +576,33 @@ console.log("bufet v HTML:", /Kofola|pricelist|id="bufet"/.test(s), "| IBAN:", a
   fs.writeFileSync("index.html", t);
   console.log("hlasování na webu:", t.includes('id="hlasovani"'), t.includes("hlasovani.js"));
 }
+
+// Arnošt 29. 11.: upoutávka na hlasování o hráče zápasu už před zápasem (web je oficiálně zveřejněný)
+{
+  let t = fs.readFileSync("index.html", "utf8");
+  if (!t.includes('class="vote-soon"')) {
+    // živá část (QR + tlačítko) jen během zápasu, před zápasem upoutávka
+    t = t.replace('<p class="kicker"><span class="vote-live">● LIVE</span> Hlasování</p>', '<p class="kicker"><span class="vote-live">● LIVE</span> Hlasování</p>');
+    t = t.replace('<p class="lead">Kdo podle tebe předvádí nejlepší výkon? Naskenuj QR kód nebo klikni na tlačítko a hlasuj. Vítěze vyhlásíme na konci zápasu.</p>',
+      '<p class="lead vote-now">Kdo podle tebe předvádí nejlepší výkon? Naskenuj QR kód nebo klikni na tlačítko a hlasuj.</p>' +
+      '<p class="lead vote-soon">Během zápasu můžeš hlasovat, kdo byl nejlepší hráč na ledě. Hlasování spustíme v úterý 1. 12. v 19:30. QR kód najdeš na kostce nad ledem i přímo tady na webu.</p>');
+    t = t.replace('<a class="btn btn-primary" href="https://forms.gle/XE8BTYwM4pDSrPCr7"', '<a class="btn btn-primary vote-now" href="https://forms.gle/XE8BTYwM4pDSrPCr7"');
+    t = t.replace('<div class="vote-card"><div id="vote-qr"></div><p>Naskenuj mobilem</p></div>',
+      '<div class="vote-card vote-now"><div id="vote-qr"></div><p>Naskenuj mobilem</p></div>' +
+      '<div class="vote-teaser vote-soon" aria-hidden="true"><span>?</span><b>Hráč zápasu</b><small>Hlasování od 19:30</small></div>');
+    t = t.replace("</head>", '<style id="vote-soon-css">' +
+      '#hlasovani.is-soon .vote-now,#hlasovani.is-soon .vote-live{display:none!important}#hlasovani.is-live .vote-soon{display:none!important}' +
+      '.vote-teaser{justify-self:center;width:min(280px,100%);aspect-ratio:1;display:grid;place-items:center;align-content:center;gap:.3rem;text-align:center;background:linear-gradient(180deg,rgba(34,38,120,.75),rgba(6,6,26,.92));border:1px solid rgba(255,255,255,.15);border-top:6px solid #ff1f2d;box-shadow:0 20px 50px rgba(0,0,0,.5)}' +
+      '.vote-teaser span{font:400 6rem/1 "Bebas Neue",Impact,sans-serif;color:#ff1f2d;animation:livepulse 2.4s ease-in-out infinite}' +
+      '.vote-teaser b{font:400 2.2rem/1 "Bebas Neue",Impact,sans-serif;letter-spacing:.03em;color:#fff}.vote-teaser small{font-weight:800;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:#c9cede}' +
+      '@media(max-width:980px){.vote-teaser{width:min(220px,70%)}}' +
+      '</style>\n</head>');
+  }
+  // FAQ: otázka o hlasování
+  if (t.includes('class="faq"') && !t.includes("Hlasuje se o nejlepšího hráče?")) {
+    t = t.replace('<details><summary>Co se děje o přestávkách?</summary>', '<details><summary>Hlasuje se o nejlepšího hráče?</summary><div class="faq-a"><p>Ano. Během zápasu můžeš hlasovat o hráče zápasu přes QR kód na kostce nad ledem nebo tady na webu. Hlasování začne v 19:30.</p></div></details><details><summary>Co se děje o přestávkách?</summary>');
+  }
+  t = t.replace(/hlasovani\.js\?v=\d+/, "hlasovani.js?v=2");
+  fs.writeFileSync("index.html", t);
+  console.log("upoutávka hlasování:", t.includes('class="vote-teaser'), "| FAQ:", t.includes("Hlasuje se o nejlepšího hráče?"), "| věta o vyhlášení pryč:", !t.includes("Vítěze vyhlásíme"));
+}
