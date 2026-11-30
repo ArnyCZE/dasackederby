@@ -679,3 +679,36 @@ console.log("bufet v HTML:", /Kofola|pricelist|id="bufet"/.test(s), "| IBAN:", a
   fs.writeFileSync("videa.html", v);
   console.log("videa: intro", v.includes('"intro-logo"') && v.includes('ORDER = ["intro-logo"'), "| soupisky", v.includes('"nastup-tymu", "soupiska-8-ab"'));
 }
+
+// Arnošt 30. 11.: tombola na webu (ceny z tabulky „Tombola Hokej“, jen ty hodnotné)
+{
+  let t = fs.readFileSync("index.html", "utf8");
+  const CENY = [["helma", "Helma", "podepsaná hráči", 1], ["lahev", "Láhev", "podepsaná kapitány", 0], ["lahev", "Láhev", "podepsaná hrajícími učiteli", 0], ["kino", "Vstupenky", "do Cinema City", 0], ["kafe", "Kafe zdarma", "ve Starbucks", 0]];
+  const card = c => '<li class="tb-card' + (c[3] ? " top" : "") + '"><span class="tb-img tb-' + c[0] + '"></span><b>' + c[1] + "</b><small>" + c[2] + "</small></li>";
+  const sec = '\n  <section class="section" id="tombola">\n    <div class="container">\n      <div class="sec-head">\n        <p class="kicker">Tombola</p>\n        <h2>Velká tombola</h2>\n        <p class="lead">Kup si los a vyhraj. Výherce vyhlásíme ve 2. přestávce.</p>\n      </div>\n      <ul class="tb-grid">' + CENY.map(card).join("") + '</ul>\n      <p class="tb-more">…a další ceny od našich sponzorů.</p>\n    </div>\n  </section>\n';
+  t = t.replace(/\n  <section class="section" id="tombola">[\s\S]*?<\/section>\n/, "\n");
+  t = t.replace('\n  <section class="section" id="misto">', sec + '\n  <section class="section" id="misto">');
+  if (!t.includes('<a href="#tombola">')) t = t.replace('<a href="#zapas">Týmy</a>', '<a href="#zapas">Týmy</a>\n      <a href="#tombola">Tombola</a>');
+  if (!t.includes('id="tb-css"')) t = t.replace("</head>", '<style id="tb-css">' +
+    '.tb-grid{list-style:none;padding:0;margin:0 auto;max-width:1100px;display:grid;grid-template-columns:repeat(5,1fr);gap:1rem}' +
+    '.tb-card{background:linear-gradient(180deg,rgba(34,38,120,.7),rgba(6,6,26,.92));border:1px solid rgba(255,255,255,.14);border-top:5px solid rgba(255,255,255,.35);padding:1rem .8rem 1.2rem;text-align:center;display:flex;flex-direction:column;align-items:center;gap:.2rem;transition:transform .25s}' +
+    '.tb-card:hover{transform:translateY(-6px)}.tb-card.top{border-top-color:#ff1f2d;box-shadow:0 0 0 2px rgba(255,31,45,.5),0 20px 40px rgba(255,31,45,.2)}' +
+    '.tb-img{width:100%;aspect-ratio:1;background:no-repeat center/contain;margin-bottom:.4rem;filter:drop-shadow(0 12px 20px rgba(0,0,0,.5))}' +
+    '.tb-card b{font:400 1.9rem/1 "Bebas Neue",Impact,sans-serif;letter-spacing:.03em;color:#fff}.tb-card small{color:#c9cede;font-weight:700;font-size:.85rem}' +
+    '.tb-more{text-align:center;color:#c9cede;margin-top:1.2rem;font-weight:600}' +
+    '@media(max-width:980px){.tb-grid{grid-template-columns:repeat(3,1fr)}}@media(max-width:600px){.tb-grid{grid-template-columns:repeat(2,1fr)}.tb-card b{font-size:1.5rem}}' +
+    '</style>\n</head>');
+  fs.writeFileSync("index.html", t);
+  console.log("tombola na webu:", t.includes('id="tombola"'), (t.match(/tb-card/g) || []).length);
+}
+
+// Arnošt 30. 11. 16:13: učitele (Bogdanovič, Žák) ze soupisek úplně odstranit
+{
+  let t = fs.readFileSync("index.html", "utf8");
+  t = t.replace(/<div class="rp" style="[^"]*"><span class="ph uc"[^>]*><\/span>(?:<b class="jn">\d+<\/b>)?<span class="tagname">(?:BOGDANOVIČ|ŽÁK)<\/span><\/div>/g, "");
+  fs.writeFileSync("index.html", t);
+  console.log("učitelé pryč:", !t.includes("BOGDANOVIČ") && !t.includes(">ŽÁK<"));
+}
+
+// tombola: dokud nejsou obrázky cen, karty jen s textem (bez prázdných čtverců)
+{ let t = fs.readFileSync("index.html", "utf8"); if (!t.includes('id="tb-noimg"') && !fs.existsSync("tombola-ceny.png")) t = t.replace("</head>", '<style id="tb-noimg">.tb-img{display:none!important}.tb-card{padding:1.4rem .8rem}</style>\n</head>'); if (fs.existsSync("tombola-ceny.png")) t = t.replace(/<style id="tb-noimg">[\s\S]*?<\/style>\n/, ""); fs.writeFileSync("index.html", t); }
