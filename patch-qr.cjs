@@ -667,3 +667,15 @@ console.log("bufet v HTML:", /Kofola|pricelist|id="bufet"/.test(s), "| IBAN:", a
   fs.writeFileSync("vizualizace.html", v);
   console.log("vizualizace: intro", v.includes("intro-logo"), "| soupisky", v.includes("soupiska-4-fh"), "| tombola", v.includes('k: "prestavka-tombola"'));
 }
+
+// 30. 11.: stránka Videa – úvodní animace a soupisky
+{
+  let v = fs.readFileSync("videa.html", "utf8");
+  if (!v.includes('"intro-logo"')) {
+    v = v.replace('"gymnazium-uvadi": "Gymnázium uvádí",', '"intro-logo": "Úvodní animace", "soupiska-8-ab": "Soupiska 8. AB", "soupiska-4-fh": "Soupiska 4. FH", "gymnazium-uvadi": "Gymnázium uvádí",');
+    v = v.replace('var ORDER = ["gymnazium-uvadi",', 'var ORDER = ["intro-logo", "gymnazium-uvadi",');
+    v = v.replace('"nastup-tymu", "1-tretina"', '"nastup-tymu", "soupiska-8-ab", "soupiska-4-fh", "1-tretina"');
+  }
+  fs.writeFileSync("videa.html", v);
+  console.log("videa: intro", v.includes('"intro-logo"') && v.includes('ORDER = ["intro-logo"'), "| soupisky", v.includes('"nastup-tymu", "soupiska-8-ab"'));
+}
