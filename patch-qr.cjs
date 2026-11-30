@@ -732,3 +732,15 @@ console.log("bufet v HTML:", /Kofola|pricelist|id="bufet"/.test(s), "| IBAN:", a
 { let t = fs.readFileSync("index.html", "utf8"); t = t.replace(/ucitele\.jpg\?v=\d+/g, "ucitele.jpg?v=5"); fs.writeFileSync("index.html", t); }
 
 { let t = fs.readFileSync("index.html", "utf8"); t = t.replace("…a další ceny od našich sponzorů.", "…a další ceny."); fs.writeFileSync("index.html", t); console.log("tombola věta:", t.includes("…a další ceny.</p>")); }
+
+// Arnošt 30. 11.: plánek, kudy se dostat ke vchodu (vchod zezadu od parkovacího domu) – ve FAQ i v sekci Místo
+{
+  let t = fs.readFileSync("index.html", "utf8");
+  const IMG = '<a href="planek-vstup.jpg?v=1" target="_blank" rel="noopener"><img class="vstup-img" src="planek-vstup.jpg?v=1" alt="Plánek: vchod do enteria areny je zezadu, od parkovacího domu" loading="lazy"></a>';
+  t = t.replace('<details><summary>Kudy se do haly vchází?</summary><div class="faq-a"><p>Vchod je z parkoviště zezadu, od parkovacího domu.</p></div></details>',
+    '<details open><summary>Kudy se do haly vchází?</summary><div class="faq-a"><p><b>Pozor, vchod je zezadu</b> – z parkoviště od parkovacího domu, ne hlavním vchodem. Na plánku je vyznačený:</p>' + IMG + '</div></details>');
+  if (!t.includes('class="vstup-box"')) t = t.replace('<a class="btn btn-outline" href="https://www.google.com/maps/search/?api=1&amp;query=enteria+arena+Pardubice"', '<div class="vstup-box"><b>Vchod je zezadu</b> – z parkoviště od parkovacího domu.' + IMG + '</div>\n          <a class="btn btn-outline" href="https://www.google.com/maps/search/?api=1&amp;query=enteria+arena+Pardubice"');
+  if (!t.includes('id="vstup-css"')) t = t.replace("</head>", '<style id="vstup-css">.vstup-img{display:block;width:100%;max-width:640px;margin:.8rem auto 0;border-radius:10px;border:2px solid rgba(255,255,255,.2);box-shadow:0 10px 30px rgba(0,0,0,.4)}.vstup-box{border-left:5px solid #ff1f2d;background:rgba(255,31,45,.1);padding:.8rem 1rem;font-size:.95rem}.vstup-box .vstup-img{margin-top:.6rem}</style>\n</head>');
+  fs.writeFileSync("index.html", t);
+  console.log("plánek vstupu:", (t.match(/planek-vstup\.jpg/g) || []).length / 2, "místa |", fs.existsSync("planek-vstup.jpg"));
+}
