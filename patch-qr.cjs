@@ -754,3 +754,5 @@ console.log("bufet v HTML:", /Kofola|pricelist|id="bufet"/.test(s), "| IBAN:", a
   fs.writeFileSync("index.html", t);
   console.log("plánek dočasně pryč:", !t.includes('src="planek-vstup.jpg'));
 }
+
+{ let t = fs.readFileSync("index.html", "utf8"); t = t.replace("Hrají se tři třetiny po 30 minutách. Vyhlášení vítězů je kolem 21:30.", "Hrají se tři třetiny po 20 minutách čistého času. Vyhlášení vítězů je kolem 21:30."); fs.writeFileSync("index.html", t); console.log("FAQ čistý čas:", t.includes("20 minutách čistého času")); }
