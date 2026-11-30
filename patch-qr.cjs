@@ -730,3 +730,5 @@ console.log("bufet v HTML:", /Kofola|pricelist|id="bufet"/.test(s), "| IBAN:", a
 { let t = fs.readFileSync("index.html", "utf8"); t = t.replace(/ucitele\.jpg\?v=\d+/g, "ucitele.jpg?v=4"); fs.writeFileSync("index.html", t); }
 
 { let t = fs.readFileSync("index.html", "utf8"); t = t.replace(/ucitele\.jpg\?v=\d+/g, "ucitele.jpg?v=5"); fs.writeFileSync("index.html", t); }
+
+{ let t = fs.readFileSync("index.html", "utf8"); t = t.replace("…a další ceny od našich sponzorů.", "…a další ceny."); fs.writeFileSync("index.html", t); console.log("tombola věta:", t.includes("…a další ceny.</p>")); }
