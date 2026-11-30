@@ -712,3 +712,15 @@ console.log("bufet v HTML:", /Kofola|pricelist|id="bufet"/.test(s), "| IBAN:", a
 
 // tombola: dokud nejsou obrázky cen, karty jen s textem (bez prázdných čtverců)
 { let t = fs.readFileSync("index.html", "utf8"); if (!t.includes('id="tb-noimg"') && !fs.existsSync("tombola-ceny.png")) t = t.replace("</head>", '<style id="tb-noimg">.tb-img{display:none!important}.tb-card{padding:1.4rem .8rem}</style>\n</head>'); if (fs.existsSync("tombola-ceny.png")) t = t.replace(/<style id="tb-noimg">[\s\S]*?<\/style>\n/, ""); fs.writeFileSync("index.html", t); }
+
+// Arnošt 30. 11. 16:20: učitele zpět, se SPRÁVNÝMI fotkami (chyba: CSS „background“ !important přebíjel pozici → oba měli fotku Bogdanoviče)
+{
+  let t = fs.readFileSync("index.html", "utf8");
+  const B = '<div class="rp" style="left:83%;top:34%"><span class="ph uc" style="background-position:0% 0%"></span><b class="jn">15</b><span class="tagname">BOGDANOVIČ</span></div>';
+  const Z = '<div class="rp" style="left:72%;top:66%"><span class="ph uc" style="background-position:100% 0%"></span><b class="jn">10</b><span class="tagname">ŽÁK</span></div>';
+  if (!t.includes("BOGDANOVIČ")) t = t.replace(/(<span class="tagname">ČERVINKA<\/span><\/div>)/, "$1" + B);
+  if (!t.includes(">ŽÁK<")) t = t.replace(/(<span class="tagname">PROCHÁZKA<\/span><\/div>)/, "$1" + Z);
+  t = t.replace(/<style id="uc-css">[\s\S]*?<\/style>/, '<style id="uc-css">.rp .ph.uc{background-image:url(ucitele.jpg?v=2)!important;background-repeat:no-repeat!important;background-size:200% 100%!important}</style>');
+  fs.writeFileSync("index.html", t);
+  console.log("učitelé zpět:", t.includes("BOGDANOVIČ"), t.includes(">ŽÁK<"));
+}
