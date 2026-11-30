@@ -744,3 +744,13 @@ console.log("bufet v HTML:", /Kofola|pricelist|id="bufet"/.test(s), "| IBAN:", a
   fs.writeFileSync("index.html", t);
   console.log("plánek vstupu:", (t.match(/planek-vstup\.jpg/g) || []).length / 2, "místa |", fs.existsSync("planek-vstup.jpg"));
 }
+
+// Arnošt 30. 11. 22:02: jeho plánek byl jen návrh → zatím pryč, box bez „fialového“ podkladu (grafika plánku přijde)
+{
+  let t = fs.readFileSync("index.html", "utf8");
+  t = t.replace(/<a href="planek-vstup\.jpg\?v=\d+"[^>]*><img class="vstup-img"[^>]*><\/a>/g, fs.existsSync("planek-vstup-grafika.jpg") ? '<a href="planek-vstup-grafika.jpg?v=1" target="_blank" rel="noopener"><img class="vstup-img" src="planek-vstup-grafika.jpg?v=1" alt="Plánek: vchod do enteria areny je zezadu, od parkovacího domu" loading="lazy"></a>' : "");
+  t = t.replace(" Na plánku je vyznačený:</p>", "</p>");
+  t = t.replace(/\.vstup-box\{[^}]*\}/, ".vstup-box{border-left:5px solid #ff1f2d;padding:.2rem 0 .2rem 1rem;font-size:.95rem}");
+  fs.writeFileSync("index.html", t);
+  console.log("plánek dočasně pryč:", !t.includes('src="planek-vstup.jpg'));
+}
