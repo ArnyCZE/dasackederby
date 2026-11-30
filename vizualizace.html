@@ -111,17 +111,20 @@
   function play(name) { if (!soundOn || !name || !SOUNDS[name] || !audio()) return; SOUNDS[name](AC.currentTime + .05); }
 
   var SITS = [
+    { n: "Úvodní animace", k: "intro-logo", r: "bezici-pas", s: "intro" },
     { n: "Před zápasem", k: "gymnazium-uvadi", r: "bezici-pas", s: "intro" },
     { n: "Úvod", k: "uvod-plakat", r: "bezici-pas", s: "intro" },
     { n: "Osmiletí vs čtyřletí", k: "osmileti-vs-ctyrleti", r: "bezici-pas", s: "pp" },
     { n: "Nástup týmů", k: "nastup-tymu", r: "bezici-pas", s: "intro" },
+    { n: "Soupiska 8. AB", k: "soupiska-8-ab", r: "bezici-pas", s: "intro" },
+    { n: "Soupiska 4. FH", k: "soupiska-4-fh", r: "bezici-pas", s: "intro" },
     { n: "1. třetina", k: "1-tretina", r: "bezici-pas", s: "whistle" },
     { n: "GÓL 8. AB", k: "gol-8-ab", r: "gol", s: "goal" },
     { n: "GÓL 4. FH", k: "gol-4-fh", r: "gol", s: "goal" },
     { n: "Přesilovka 8. AB", k: "presilovka-8-ab", r: "presilovka-8-ab", s: "pp" },
     { n: "Přesilovka 4. FH", k: "presilovka-4-fh", r: "presilovka-4-fh", s: "pp" },
     { n: "Přestávka · krasobruslaři", k: "prestavka-krasobruslari", r: "bezici-pas", s: "pause" },
-    { n: "Přestávka · nafukovačky", k: "prestavka-nafukovacky", r: "bezici-pas", s: "pause" },
+    { n: "Přestávka · tombola", k: "prestavka-tombola", r: "bezici-pas", s: "pause" },
     { n: "Přestávka · plesy", k: "prestavka-maturitni-plesy", r: "bezici-pas", s: "pause" },
     { n: "Nájezdy", k: "samostatne-najezdy", r: "bezici-pas", s: "pp" },
     { n: "Vítěz 8. AB", k: "vitez-8-ab", r: "bezici-pas", s: "win" },

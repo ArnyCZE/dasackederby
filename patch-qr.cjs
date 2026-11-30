@@ -655,3 +655,15 @@ console.log("bufet v HTML:", /Kofola|pricelist|id="bufet"/.test(s), "| IBAN:", a
   fs.writeFileSync("index.html", t);
   console.log("učitelé odhaleni:", t.includes("BOGDANOVIČ"), t.includes(">ŽÁK<"), "| zbylé ???:", (t.match(/tagname">\?\?\?/g) || []).length);
 }
+
+// 30. 11.: vizualizace – úvodní animace, soupisky na kostce, tombola místo nafukovaček
+{
+  let v = fs.readFileSync("vizualizace.html", "utf8");
+  if (!v.includes('k: "intro-logo"')) {
+    v = v.replace('{ n: "Před zápasem", k: "gymnazium-uvadi"', '{ n: "Úvodní animace", k: "intro-logo", r: "bezici-pas", s: "intro" },\n    { n: "Před zápasem", k: "gymnazium-uvadi"');
+    v = v.replace('{ n: "Nástup týmů", k: "nastup-tymu", r: "bezici-pas", s: "intro" },', '{ n: "Nástup týmů", k: "nastup-tymu", r: "bezici-pas", s: "intro" },\n    { n: "Soupiska 8. AB", k: "soupiska-8-ab", r: "bezici-pas", s: "intro" },\n    { n: "Soupiska 4. FH", k: "soupiska-4-fh", r: "bezici-pas", s: "intro" },');
+  }
+  v = v.replace('{ n: "Přestávka · nafukovačky", k: "prestavka-nafukovacky"', '{ n: "Přestávka · tombola", k: "prestavka-tombola"');
+  fs.writeFileSync("vizualizace.html", v);
+  console.log("vizualizace: intro", v.includes("intro-logo"), "| soupisky", v.includes("soupiska-4-fh"), "| tombola", v.includes('k: "prestavka-tombola"'));
+}
