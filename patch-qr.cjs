@@ -756,3 +756,25 @@ console.log("bufet v HTML:", /Kofola|pricelist|id="bufet"/.test(s), "| IBAN:", a
 }
 
 { let t = fs.readFileSync("index.html", "utf8"); t = t.replace("Hrají se tři třetiny po 30 minutách. Vyhlášení vítězů je kolem 21:30.", "Hrají se tři třetiny po 20 minutách čistého času. Vyhlášení vítězů je kolem 21:30."); fs.writeFileSync("index.html", t); console.log("FAQ čistý čas:", t.includes("20 minutách čistého času")); }
+
+// 2. 12. 2026: VÝSLEDEK – 8. AB vyhrálo 9:7
+{
+  let t = fs.readFileSync("index.html", "utf8");
+  if (!t.includes('class="ph-result"')) {
+    const R = '<div class="ph-result" aria-label="Výsledek zápasu"><p class="res-kick">Konečný výsledek</p><div class="res-row"><span class="res-team a">8. AB</span><span class="res-score"><b class="win">9</b><i>:</i><b>7</b></span><span class="res-team b">4. FH</span></div><p class="res-win">🏆 Vítězem Dašáckého derby 2026 je <b>8. AB</b>!</p><p class="res-thx">Děkujeme všem za skvělou atmosféru. Fotky a sestřih najdete na Instagramu @hokejdasak.</p></div>';
+    t = t.replace('<div class="ph-count" aria-label="Do začátku zbývá">', R + '\n    <div class="ph-count" aria-label="Do začátku zbývá">');
+    t = t.replace("</head>", '<style id="res-css">.ph-count{display:none!important}' +
+      '.ph-result{margin-top:1.6rem;width:min(640px,100%);background:linear-gradient(180deg,rgba(34,38,120,.8),rgba(6,6,26,.92));border:1px solid rgba(255,255,255,.18);border-top:6px solid #ff1f2d;padding:1.2rem 1.4rem 1.3rem;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.5);animation:resIn .8s cubic-bezier(.3,1.4,.5,1)}' +
+      '.res-kick{margin:0;font-weight:900;letter-spacing:.2em;text-transform:uppercase;font-size:.85rem;color:#c9cede}' +
+      '.res-row{display:flex;align-items:center;justify-content:center;gap:clamp(.8rem,3vw,2rem);margin:.4rem 0}' +
+      '.res-team{font:400 clamp(2rem,6vw,3.4rem)/1 "Bebas Neue",Impact,sans-serif;letter-spacing:.02em}.res-team.a{color:#ff1f2d}.res-team.b{color:#fff}' +
+      '.res-score{font:400 clamp(4rem,13vw,7.5rem)/1 "Bebas Neue",Impact,sans-serif;color:#fff;display:flex;align-items:center;gap:.15em}.res-score b{font-weight:400}.res-score b.win{color:#ff1f2d;text-shadow:0 0 30px rgba(255,31,45,.6)}.res-score i{font-style:normal;opacity:.6}' +
+      '.res-win{margin:.3rem 0 0;font-weight:800;font-size:1.1rem;color:#fff}.res-thx{margin:.5rem 0 0;color:#c9cede;font-size:.9rem}' +
+      '@keyframes resIn{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}' +
+      '</style>\n</head>');
+    t = t.replace(/<p class="ph-times">[^<]*<\/p>/, '<p class="ph-times">Odehráno · úterý 1. 12. 2026</p>');
+    t = t.replace(/<title>[^<]*<\/title>/, "<title>Dašácké derby 2026 · 8. AB – 4. FH 9:7 · výsledek</title>");
+  }
+  fs.writeFileSync("index.html", t);
+  console.log("výsledek 9:7:", t.includes('class="ph-result"'));
+}
